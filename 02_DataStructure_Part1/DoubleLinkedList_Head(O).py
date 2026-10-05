@@ -2,13 +2,13 @@
 class DListNode:
     def __init__(self, data = None):
         self.data = data
-        self.llink = None
+        self.llink = None               #초기화
         self.rlink = None
 
 class DoubleLinkedList:
     def __init__(self):
         self.head = DListNode()
-        self.head.llink = self.head #head 만들기
+        self.head.llink = self.head     #head 만들기
         self.head.rlink = self.head
 
     def insert(self, before, data):     #Ex) A<->C 중간에 10를 삽입하자. before.l/rlink는 A와 C사이에 original link를 의미한다.
@@ -21,7 +21,7 @@ class DoubleLinkedList:
         return newNode
 
     def delete(self, removed):
-        if removed == self.head:    #removed : 내가 뺄 data
+        if removed == self.head:        #removed : 내가 뺄 data
             return
 
         removed.llink.rlink = removed.rlink
@@ -31,15 +31,15 @@ class DoubleLinkedList:
         p = self.head.rlink
         while(p!=self.head):
             print(p.data, end = " ")
-            p=p.rlink       #우측으로 숫자 계속 출력하기
+            p=p.rlink                    #우측으로 이동하기
 
         print()
 
 if __name__ == '__main__':
         L = DoubleLinkedList()
-        n1 = L.insert(L.head, 10) #10
-        n2 = L.insert(n1, 20) #10 20
-        n3 = L.insert(n2, 30) #10 20 30
+        n1 = L.insert(L.head, 10)         #10
+        n2 = L.insert(n1, 20)             #10 20
+        n3 = L.insert(n2, 30)             #10 20 30
         L.print_list()
 
         L.delete(n2) #10 30
