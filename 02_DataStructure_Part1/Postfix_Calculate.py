@@ -8,7 +8,6 @@
 
 
 def eval(exp):
-    op1, op2, value, i = 0
     stack=[] 
 
     for i in range(len(exp)):
@@ -24,17 +23,17 @@ def eval(exp):
             # pop한 숫자들을 계산하고 스택에 저장한다.
             if ch == "+":
                 stack.append(op1+op2)
-                break
+                
             
             elif ch == "-":
                 stack.append(op1-op2)
-                break
+                
 
             elif ch == "*":
                 stack.append(op1*op2)
-                break
+               
 
             elif ch == "/":
                 stack.append(op1/op2)
-                break
+                
     return stack.pop() # 반환
