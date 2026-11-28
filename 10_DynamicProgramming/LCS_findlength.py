@@ -2,6 +2,7 @@ def LCS(X, Y):
     m = len(X)
     n = len(Y)
 
+    #2차원 배열 만들기, n+1의 열을 만들고, m+1의 행 만들기
     dp = [[None]*(n+1) for i in range(m+1)]
 
     for i in range(m+1):
